@@ -29,7 +29,7 @@ function CartActions({
         <button
           type="button"
           onClick={handleGuestOrder}
-          className="rounded-full bg-botanical px-6 py-3 font-semibold text-white transition hover:bg-green-700/70"
+          className="rounded-full border border-border-botanical bg-botanical-soft px-6 py-3 font-semibold text-botanical transition hover:border-botanical hover:bg-botanical hover:text-white"
         >
           Order as Guest
         </button>

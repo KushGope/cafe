@@ -1,5 +1,5 @@
-const CAFE_WHATSAPP_NUMBER = "9100009888";
-const CAFE_UPI_ID = "floracafe@okaxis";
+const CAFE_WHATSAPP_NUMBER = "917001740430";
+const CAFE_UPI_ID = "messi.abhi100-2@oksbi";
 
 export function generateWhatsAppOrderUrl(order) {
   const orderDetails = order.items
