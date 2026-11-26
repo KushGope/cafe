@@ -1,4 +1,4 @@
-// const API_BASE_URL = import.meta.env.DEV
+// export const API_BASE_URL = import.meta.env.DEV
 //   ? "http://localhost:8080/api"
 //   : "https://cafe-udmy.onrender.com/api";
 
@@ -12,6 +12,7 @@ export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/auth/login",
     SIGNUP: "/auth/signup",
+    GOOGLE_LOGIN: "/auth/login/google",
   },
 
   SHOP: {

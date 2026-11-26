@@ -18,15 +18,10 @@ const INVALID_TOKEN_CODES = [
 ];
 
 const clearAuth = () => {
-  const hadAuth = Boolean(localStorage.getItem("token"));
-
   localStorage.removeItem("token");
   localStorage.removeItem("user");
-  localStorage.removeItem("floraUserLoggedIn");
 
-  if (hadAuth) {
-    window.dispatchEvent(new Event("flora-auth-change"));
-  }
+  window.dispatchEvent(new Event("flora-auth-expired"));
 };
 
 // Parse response safely
@@ -89,11 +84,13 @@ export async function fetchClient(endpoint, options = {}) {
 
       const error = new Error("Your session has expired. Please log in again.");
 
-      error.name = "ApiError";
-      error.status = 401;
-      error.code = "TOKEN_EXPIRED";
-      error.endpoint = endpoint;
-      error.method = method;
+      Object.assign(error, {
+        name: "ApiError",
+        status: 401,
+        code: "TOKEN_EXPIRED",
+        endpoint,
+        method,
+      });
 
       throw error;
     }
