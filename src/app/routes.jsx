@@ -6,7 +6,8 @@ import ScrollToTop from "../components/layout/ScrollToTop";
 // Public pages
 import Hero from "../features/home/Hero";
 import About from "../features/about/About";
-import Contact from "../features/contact/Contact";
+import Privacy from "../features/privacy/Privacy";
+import Terms from "../features/terms/Terms";
 
 // Authentication pages
 import Userlogin from "../auth/pages/Userlogin";
@@ -50,8 +51,8 @@ const AppRoutes = () => {
           <Route path="/home" element={<Hero />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-
+          <Route path="/pnp" element={<Privacy />} />{" "}
+          <Route path="/tnc" element={<Terms />} />
           {/* Customer pages - backend handles authorization */}
           <Route path="/cart" element={<Cart />} />
           <Route path="/order" element={<Order />} />

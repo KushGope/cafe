@@ -78,7 +78,6 @@ function Footer() {
                 Home
               </Link>
             </li>
-
             <li>
               <Link
                 to="/menu"
@@ -87,16 +86,22 @@ function Footer() {
                 Menu
               </Link>
             </li>
-
             <li>
               <Link
-                to="/contact"
+                to="/pnp"
                 className="transition duration-300 hover:pl-2 hover:text-primary-light"
               >
-                Contact Us
+                Privacy Policy
               </Link>
             </li>
-
+            <li>
+              <Link
+                to="/tnc"
+                className="transition duration-300 hover:pl-2 hover:text-primary-light"
+              >
+                Terms & Conditions
+              </Link>
+            </li>
             <li>
               <Link
                 to="/Adminlogin"

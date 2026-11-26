@@ -1,16 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUserCircle, FaSignOutAlt } from "react-icons/fa";
 import cafeLogo from "../../assets/images/Floracafe.png";
+import useAuth from "../../auth/useAuth";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const [isLoggedIn, setIsLoggedIn] = useState(() =>
-    Boolean(localStorage.getItem("token")),
-  );
-
   const navigate = useNavigate();
+
+  const { isAuthenticated, logout } = useAuth();
 
   const navLinks = [
     { name: "Home", to: "/" },
@@ -19,30 +18,10 @@ const Navbar = () => {
     { name: "Orders", to: "/order" },
   ];
 
-  // Listen for login/logout changes
-  useEffect(() => {
-    const updateAuth = () => {
-      setIsLoggedIn(Boolean(localStorage.getItem("token")));
-    };
-
-    window.addEventListener("flora-auth-change", updateAuth);
-    window.addEventListener("storage", updateAuth);
-
-    return () => {
-      window.removeEventListener("flora-auth-change", updateAuth);
-      window.removeEventListener("storage", updateAuth);
-    };
-  }, []);
-
-  // Logout function
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    logout();
 
-    setIsLoggedIn(false);
     setMenuOpen(false);
-
-    window.dispatchEvent(new Event("flora-auth-change"));
 
     navigate("/", { replace: true });
   };
@@ -77,16 +56,17 @@ const Navbar = () => {
             className="group ml-1 shrink-0 sm:ml-3"
           >
             <h1
-              className="whitespace-nowrap font-['Homemade_Apple'] text-xl tracking-wide text-primary-light transition duration-500 sm:text-2xl md:text-3xl"
+              className="whitespace-nowrap text-xl font-bold tracking-wide text-primary-light transition duration-500 sm:text-2xl md:text-3xl"
               style={{
+                fontFamily: "var(--font-flowmery)",
                 textShadow:
                   "0 0 5px rgba(183,110,121,0.45), 0 0 12px rgba(183,110,121,0.30), 0 0 22px rgba(232,184,193,0.55)",
               }}
             >
               Flora Cafe
             </h1>
-            <p className="mt-1 hidden text-center text-[8px] font-medium tracking-[3px] text-botanical sm:block">
-              COFFEE. COMFORT. CALM.
+            <p className="mt-3 hidden text-center text-[8px] font-medium tracking-[3px] text-botanical sm:block">
+              COFFEE.COMFORT.CALM.
             </p>
           </Link>
 
@@ -113,7 +93,7 @@ const Navbar = () => {
           {/* LOGIN / LOGOUT + MOBILE MENU BUTTON */}
           <div className="ml-auto flex shrink-0 items-center gap-4 md:ml-6">
             {/* LOGIN / LOGOUT ICON */}
-            {isLoggedIn ? (
+            {isAuthenticated ? (
               <button
                 type="button"
                 onClick={handleLogout}
