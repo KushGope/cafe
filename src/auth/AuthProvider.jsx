@@ -91,7 +91,7 @@ export default function AuthProvider({ children }) {
       if (data.requiresMobileNumber) {
         return data;
       }
-      console.log("[Google Login Test] Intermediate backend response:", data);
+      // console.log("[Google Login Test] Intermediate backend response:", data);
 
       // Existing account login or completed registration
       if (data.success && data.token && data.user) return saveAuth(data);
