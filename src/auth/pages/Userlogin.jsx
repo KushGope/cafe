@@ -220,48 +220,41 @@ function UserLogin() {
       </form>
 
       {/* GOOGLE SIGN IN */}
-      {/* GOOGLE SIGN IN */}
       <div className="mt-7 w-full space-y-5">
         {/* Divider */}
         <div className="flex items-center">
           <div className="h-px flex-1 bg-border" />
-
-          {/* <span className="shrink-0 text-xs font-semibold tracking-widest text-text-muted">
-            OR CONTINUE WITH
-          </span> */}
-
-          <div className="h-px flex-1 bg-border" />
         </div>
 
         {/* Google Button */}
-        <div className="flex w-full justify-center">
-          {googleLoading ? (
-            <div className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-text-muted shadow-sm">
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-              Signing in with Google...
-            </div>
-          ) : (
-            <div className="flex w-full justify-center">
-              <GoogleLogin
-                onSuccess={handleGoogleLogin}
-                onError={() =>
-                  setError("Google authentication failed. Please try again.")
-                }
-                theme="outline"
-                size="large"
-                text="continue_with"
-                shape="pill"
-                width="350"
-                logo_alignment="center"
-              />
-            </div>
-          )}
+        <div className="relative flex w-full justify-center">
+          <div
+            className={`flex w-full justify-center transition-opacity ${
+              googleLoading ? "pointer-events-none opacity-40" : "opacity-100"
+            }`}
+          >
+            <GoogleLogin
+              onSuccess={handleGoogleLogin}
+              onError={() =>
+                setError("Google authentication failed. Please try again.")
+              }
+              theme="outline"
+              size="large"
+              text="continue_with"
+              shape="pill"
+              width="350"
+              logo_alignment="center"
+            />
+          </div>
         </div>
 
-        {/* Supporting Text
-        <p className="mt-3 text-center text-xs leading-relaxed text-text-muted">
-          Securely sign in with your Google account.
-        </p> */}
+        {/* Loading overlay */}
+        {googleLoading && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center gap-3 rounded-full bg-background/80 text-sm font-semibold text-text-muted">
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            Signing in with Google...
+          </div>
+        )}
       </div>
 
       {showMobilePopup && (

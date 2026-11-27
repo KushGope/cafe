@@ -5,7 +5,6 @@ import {
   FaHeart,
   FaCalendarAlt,
   FaSeedling,
-  FaClock,
 } from "react-icons/fa";
 
 function ShopClosed() {
