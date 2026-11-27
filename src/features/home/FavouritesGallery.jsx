@@ -47,7 +47,7 @@ const FavouritesGallery = () => {
             Our Favourites
           </h2>
 
-          <p className="mt-3 font-homemade-apple text-xl text-primary">
+          <p className="mt-3 font-flowmery text-xl text-primary">
             & Beautiful Moments
           </p>
 

@@ -146,7 +146,7 @@ function ShopClosed() {
               <FaLeaf className="text-xl text-primary" />
             </div>
 
-            <span className="font-homemade-apple text-3xl text-primary sm:text-4xl">
+            <span className="font-flowmery text-3xl text-primary sm:text-4xl">
               Flora Cafe
             </span>
           </Link>
@@ -196,7 +196,7 @@ function ShopClosed() {
               {/* MAIN HEADING */}
               <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl">
                 We're Taking
-                <span className="mt-2 block font-homemade-apple text-primary">
+                <span className="mt-2 block font-flowmery text-primary">
                   A Little Break.
                 </span>
               </h1>
