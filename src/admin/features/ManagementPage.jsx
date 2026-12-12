@@ -1,13 +1,14 @@
 import CustomersManagement from "./CustomersManagement";
 import OrdersManagement from "./OrdersManagement";
+import { ProductsManagement } from "./product/ProductsManagement";
 
 const ManagementPage = ({ activeTab, changeTab }) => {
   switch (activeTab) {
     case "Orders":
       return <OrdersManagement />;
 
-    // case "Products":
-    //   return <ProductsManagement />;
+    case "Products":
+      return <ProductsManagement />;
 
     // case "Categories":
     //   return <CategoriesManagement />;

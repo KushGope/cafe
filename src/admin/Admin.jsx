@@ -2,9 +2,9 @@ import { useState } from "react";
 
 import Sidebar from "./layout/Sidebar.jsx";
 import AdminHeader from "./layout/AdminHeader.jsx";
-import ManagementPage from "./pages/ManagementPage";
-import Dashboard from "./pages/Dashboard.jsx";
-import ShopStatus from "./pages/ShopManagement.jsx";
+import ManagementPage from "./features/ManagementPage";
+import Dashboard from "./features/Dashboard.jsx";
+import ShopStatus from "./features/ShopManagement.jsx";
 
 const Admin = () => {
   const [activeTab, setActiveTab] = useState("Dashboard");

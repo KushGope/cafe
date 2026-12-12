@@ -1,3 +1,4 @@
+import { getImageUrl } from "../../api/endpoints";
 import { useCart } from "../cart/CartContext";
 import { useNavigate } from "react-router-dom";
 
@@ -17,9 +18,14 @@ function ProductCard({ product }) {
       {/* Product Image */}
       <div className="relative h-56 shrink-0 overflow-hidden">
         <img
-          src={product.imageUrl}
+          src={getImageUrl(product.imageUrl)}
           alt={product.name}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src =
+              "https://placehold.co/800x600/f5eee8/8b4513?text=Flora+Cafe";
+          }}
           className="h-full w-full object-cover transition duration-500 hover:scale-105"
         />
 
