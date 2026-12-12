@@ -173,7 +173,7 @@ const About = () => {
                     <h4 className="font-bold text-coffee">Our Location</h4>
 
                     <p className="mt-2 text-sm leading-7 text-text-muted">
-                      Balarampur Near-ForestRoad,
+                      Balarampur Near Forest Road,
                       <br />
                       Rangadih - 723143,
                       <br />

@@ -160,7 +160,7 @@ function Footer() {
               </span>
 
               <span>
-                Balarampur Near-ForestRoad, Rangadih - 723143, District -
+                Balarampur Near Forest Road, Rangadih - 723143, District -
                 Purulia, West Bengal, India.
               </span>
             </li>
@@ -186,10 +186,10 @@ function Footer() {
               </span>
 
               <a
-                href="mailto:hello@floracafe.com"
+                href="mailto:keya.amrit@gmail.com"
                 className="break-all transition duration-300 hover:text-primary-light"
               >
-                hello@floracafe.com
+                keya.amrit@gmail.com
               </a>
             </li>
           </ul>

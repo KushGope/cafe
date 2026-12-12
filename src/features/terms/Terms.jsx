@@ -132,7 +132,7 @@ const Terms = () => {
 
             <div className="mt-3 space-y-2 text-sm text-text-muted">
               <p>
-                <strong>Email:</strong> hello@floracafe.com
+                <strong>Email:</strong> keya.amrit@gmail.com
               </p>
               <p>
                 <strong>Phone:</strong> +91 9382662130

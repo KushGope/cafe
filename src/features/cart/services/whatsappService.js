@@ -1,5 +1,5 @@
-const CAFE_WHATSAPP_NUMBER = "917001740430";
-const CAFE_UPI_ID = "messi.abhi100-2@oksbi";
+const CAFE_WHATSAPP_NUMBER = "919382662130";
+const CAFE_UPI_ID = "9382662130@ptyes";
 
 export function generateWhatsAppOrderUrl(order) {
   const orderDetails = order.items
@@ -26,29 +26,43 @@ export function generateWhatsAppOrderUrl(order) {
   const message = `
 Hello Flora Cafe! 👋
 
+
 I would like to place an order.
 
-ORDER DETAILS
-Order Reference: #${order.orderToken}
-Customer: Guest
-Status: ${order.status}
+*📋 ORDER DETAILS*
+
+*Order Reference:* \`#${order.orderToken}\`
+
+*Customer:* Guest
+*Status:* ${order.status}
 
 ${orderDetails}
 
-------------------------
-Total Items: ${totalItems}
-Total Amount: ₹${order.totalAmount}
-------------------------
+━━━━━━━━━━━━━━━━━━
+*Total Items:* ${totalItems}
+*Total Amount:* ₹${order.totalAmount}
+━━━━━━━━━━━━━━━━━━
 
-PAYMENT DETAILS
-UPI ID: ${CAFE_UPI_ID}
-Payment Link:
+*Click below to pay:*
 ${upiLink}
 
-Please confirm my order.
+*UPI ID:* ${CAFE_UPI_ID}
 
-Thank you!
-`;
+> *💳 PAYMENT STATUS:* ⏳Pending
+> Please confirm my order.
 
-  return `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+Thank you! 🙏
+`.trim();
+
+  const whatsappUrl = new URL("https://api.whatsapp.com/send/");
+  whatsappUrl.searchParams.set("phone", CAFE_WHATSAPP_NUMBER);
+  whatsappUrl.searchParams.set("text", message);
+
+  console.log("Original message:", message);
+  console.log("WhatsApp URL:", whatsappUrl.toString());
+
+  return whatsappUrl.toString();
+
+  // emoji issues
+  // return `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }

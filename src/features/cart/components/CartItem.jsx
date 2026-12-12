@@ -1,9 +1,15 @@
+import { getImageUrl } from "../../../api/endpoints";
+
 function CartItem({ item, updateQuantity }) {
   return (
     <article className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-sm sm:flex-row sm:items-center sm:p-5">
       <img
-        src={item.imageUrl}
+        src={getImageUrl(item.imageUrl)}
         alt={item.name}
+        onError={(e) => {
+          e.currentTarget.src =
+            "https://placehold.co/800x600/f5eee8/8b4513?text=Flora+Cafe";
+        }}
         className="h-36 w-full rounded-xl object-cover sm:h-28 sm:w-28"
       />
 
