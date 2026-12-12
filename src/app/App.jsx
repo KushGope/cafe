@@ -4,6 +4,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import AppRoutes from "./routes";
 import AuthProvider from "../auth/AuthProvider";
 import { CartProvider } from "../features/cart/CartProvider";
+import SmoothScroll from "../components/SmoothScroll";
 
 const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
@@ -13,7 +14,9 @@ const App = () => {
       <GoogleOAuthProvider clientId={clientId}>
         <AuthProvider>
           <CartProvider>
-            <AppRoutes />
+            <SmoothScroll>
+              <AppRoutes />
+            </SmoothScroll>
           </CartProvider>
         </AuthProvider>
       </GoogleOAuthProvider>
