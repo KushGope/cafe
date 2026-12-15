@@ -1,33 +1,11 @@
 // export const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
 export const API_BASE_URL = "https://cafe-udmy.onrender.com/api";
 
-// Backend URL without /api
-export const BACKEND_URL = API_BASE_URL.replace(/\/api\/?$/, "");
+const PLACEHOLDER_IMAGE =
+  "https://placehold.co/800x600/f5eee8/8b4513?text=Flora+Cafe";
 
 // Image URL configuration
-export const getImageUrl = (imageUrl) => {
-  if (!imageUrl) {
-    return "https://placehold.co/800x600/f5eee8/8b4513?text=Flora+Cafe";
-  }
-
-  // Already an absolute URL
-  if (/^https?:\/\//i.test(imageUrl)) {
-    return imageUrl;
-  }
-
-  const path = imageUrl.startsWith("/") ? imageUrl : `/${imageUrl}`;
-
-  // Local development
-  // if (import.meta.env.DEV) {
-  //   return `http://localhost:8080${path}`;
-  // }
-  // // Production: Vite base URL (/cafe/)
-  // const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-  // return `${basePath}${path}`;
-
-  return `${BACKEND_URL}${path}`;
-};
+export const getImageUrl = (url) => url || PLACEHOLDER_IMAGE;
 
 export const API_ENDPOINTS = {
   // Admin
